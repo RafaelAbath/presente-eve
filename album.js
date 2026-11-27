@@ -107,7 +107,7 @@ const ALBUM_PAGES = [
   // ---------- Página 5 (a carta do pedido) ----------
   [
     { type: "text", text: "Amor da minha vida", x: 8, y: 5, w: 60, size: 8, font: "apple", rot: -2 },
-    { type: "flower", kind: "rose", x: 74, y: 3, w: 16, rot: 10 },
+    { type: "flower", kind: "rose", x: 74, y: 12, w: 10, rot: 10 },
     {
       type: "text",
       text:
@@ -115,7 +115,7 @@ const ALBUM_PAGES = [
       x: 8, y: 19, w: 84, size: 4.2,
     },
     { type: "lace", y: 62 },
-    { type: "text", text: "...e você disse sim ♡", x: 10, y: 72, w: 60, size: 6.5, rot: -2 },
+    { type: "text", text: "Obrigado por dizer sim ♡", x: 10, y: 72, w: 60, size: 6.5, rot: -2 },
     { type: "text", text: "— Rafinha", x: 58, y: 86, w: 36, size: 5.2 },
   ],
 
