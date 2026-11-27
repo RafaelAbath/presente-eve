@@ -1,0 +1,754 @@
+:root {
+  --ink: #3f2d20;
+  --ink-soft: #6b5240;
+  --paper: #f4ecda;
+  --paper-dark: #e6dac0;
+  --lace: #f1e8d4;
+  --wood-1: #7a5434;
+  --wood-2: #5a3b22;
+  --cover: #b89c70;
+  --accent: #a5133a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #5a3b22;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: "Caveat", "Segoe Print", cursive;
+  color: var(--ink);
+  /* mesa de madeira */
+  background:
+    radial-gradient(ellipse at 60% 10%, rgba(255, 214, 150, 0.32), transparent 55%),
+    radial-gradient(ellipse at 50% 120%, rgba(0, 0, 0, 0.45), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.003 0.11' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.1 0 0 0 0 0.04 0 0 0 1.3 -0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(180deg, transparent 0 158px, rgba(30, 15, 5, 0.55) 158px 160px, rgba(255, 220, 170, 0.08) 160px 162px),
+    linear-gradient(180deg, var(--wood-1), var(--wood-2));
+  background-attachment: fixed;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------------- Enfeites sobre a mesa ---------------- */
+
+.desk-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sew-button {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 40% 40%, #3a2a1c 0 2.5px, transparent 3px),
+    radial-gradient(circle at 60% 40%, #3a2a1c 0 2.5px, transparent 3px),
+    radial-gradient(circle at 40% 60%, #3a2a1c 0 2.5px, transparent 3px),
+    radial-gradient(circle at 60% 60%, #3a2a1c 0 2.5px, transparent 3px),
+    radial-gradient(circle, transparent 0 58%, rgba(0, 0, 0, 0.15) 60% 66%, transparent 68%),
+    radial-gradient(circle at 35% 30%, #d8cbb2, #9b8a6c);
+  box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.45);
+}
+
+.sew-button.b1 { left: 2.5%; top: 12%; }
+.sew-button.b2 { left: 5%; top: 22%; width: 26px; height: 26px; }
+.sew-button.b3 { left: 1.8%; top: 30%; width: 28px; height: 28px; }
+.sew-button.b4 { left: 4.2%; top: 58%; width: 24px; height: 24px; filter: hue-rotate(-20deg) brightness(0.8); }
+
+.lace-roll {
+  position: absolute;
+  left: -40px;
+  bottom: 8%;
+  width: 220px;
+  height: 46px;
+  rotate: -55deg;
+  filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.4));
+}
+
+.lace-roll::before,
+.lace::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, rgba(130, 105, 70, 0.4) 0 22%, transparent 26%) 0 0 / var(--hole) var(--hole),
+    repeating-linear-gradient(45deg, transparent 0 calc(var(--hole) * 0.25), rgba(150, 125, 90, 0.28) calc(var(--hole) * 0.25) calc(var(--hole) * 0.32)),
+    repeating-linear-gradient(-45deg, transparent 0 calc(var(--hole) * 0.25), rgba(150, 125, 90, 0.28) calc(var(--hole) * 0.25) calc(var(--hole) * 0.32)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 40%, rgba(0, 0, 0, 0.06)),
+    var(--lace);
+  -webkit-mask:
+    radial-gradient(circle, #000 66%, transparent 70%) top / var(--hole) var(--hole) repeat-x,
+    radial-gradient(circle, #000 66%, transparent 70%) bottom / var(--hole) var(--hole) repeat-x,
+    linear-gradient(#000, #000) center / 100% calc(100% - var(--hole)) no-repeat;
+  mask:
+    radial-gradient(circle, #000 66%, transparent 70%) top / var(--hole) var(--hole) repeat-x,
+    radial-gradient(circle, #000 66%, transparent 70%) bottom / var(--hole) var(--hole) repeat-x,
+    linear-gradient(#000, #000) center / 100% calc(100% - var(--hole)) no-repeat;
+}
+
+.lace-roll {
+  --hole: 14px;
+}
+
+.pen {
+  position: absolute;
+  right: 3%;
+  bottom: 6%;
+  width: 240px;
+  height: 16px;
+  rotate: -32deg;
+  border-radius: 8px 3px 3px 8px;
+  background:
+    linear-gradient(90deg, #c9a24a 0 12%, transparent 12% 70%, #d6b25a 70% 73%, transparent 73%),
+    linear-gradient(180deg, #8a3a1c, #5a2210 60%, #3a1608);
+  box-shadow: 4px 8px 10px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 1100px) {
+  .desk-decor {
+    display: none;
+  }
+}
+
+/* ---------------- Capa fechada ---------------- */
+
+.cover-screen {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  perspective: 1800px;
+}
+
+.cover {
+  position: relative;
+  width: min(78vw, 70dvh * 0.8, 460px);
+  aspect-ratio: 4 / 5;
+  border: 0;
+  border-radius: 6px 14px 14px 6px;
+  cursor: pointer;
+  transform-origin: left center;
+  transition: transform 0.65s cubic-bezier(0.6, 0, 0.4, 1), box-shadow 0.65s;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.25), transparent 5%, transparent 6%, rgba(255, 255, 255, 0.08) 7%, transparent 10%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.22 0 0 0 0 0.12 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--cover);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+    inset 0 0 40px rgba(60, 35, 10, 0.35),
+    6px 6px 0 -1px #efe5cf,
+    10px 10px 0 -2px #e2d5b8,
+    18px 26px 40px rgba(0, 0, 0, 0.55);
+  container-type: inline-size;
+}
+
+.cover:hover {
+  transform: rotateY(-6deg);
+}
+
+.cover.opening {
+  transform: rotateY(-100deg);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.cover-lace {
+  --hole: 4cqw;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 62%;
+  height: 12cqw;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}
+
+.cover-lace::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, rgba(130, 105, 70, 0.4) 0 22%, transparent 26%) 0 0 / var(--hole) var(--hole),
+    var(--lace);
+  -webkit-mask:
+    radial-gradient(circle, #000 66%, transparent 70%) top / var(--hole) var(--hole) repeat-x,
+    radial-gradient(circle, #000 66%, transparent 70%) bottom / var(--hole) var(--hole) repeat-x,
+    linear-gradient(#000, #000) center / 100% calc(100% - var(--hole)) no-repeat;
+  mask:
+    radial-gradient(circle, #000 66%, transparent 70%) top / var(--hole) var(--hole) repeat-x,
+    radial-gradient(circle, #000 66%, transparent 70%) bottom / var(--hole) var(--hole) repeat-x,
+    linear-gradient(#000, #000) center / 100% calc(100% - var(--hole)) no-repeat;
+}
+
+.cover-label {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 16%;
+  padding: 8cqw 4cqw;
+  display: grid;
+  justify-items: center;
+  gap: 1cqw;
+  background: var(--paper);
+  border: 1px solid rgba(120, 90, 50, 0.3);
+  box-shadow: inset 0 0 0 2cqw var(--paper), inset 0 0 0 calc(2cqw + 1px) rgba(120, 90, 50, 0.35), 0 6px 14px rgba(0, 0, 0, 0.25);
+  rotate: -1.5deg;
+}
+
+.cover-small {
+  font-size: 7cqw;
+  color: var(--ink-soft);
+}
+
+.cover-title {
+  font-family: "Homemade Apple", cursive;
+  font-size: 11cqw;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.cover-heart {
+  font-size: 7cqw;
+  color: var(--accent);
+}
+
+.cover-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7%;
+  text-align: center;
+  font-size: 6cqw;
+  color: rgba(60, 38, 15, 0.75);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* ---------------- Livro aberto ---------------- */
+
+.album-screen {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 16px;
+}
+
+.book-wrap {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  gap: clamp(6px, 1.5vw, 20px);
+}
+
+.book {
+  --book-w: min(100vw - 160px, (100dvh - 90px) * 1.6, 1300px);
+  position: relative;
+  width: var(--book-w);
+  padding: 1.1%;
+  border-radius: 8px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.22 0 0 0 0 0.12 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--cover);
+  box-shadow:
+    inset 0 0 30px rgba(60, 35, 10, 0.4),
+    0 30px 50px rgba(0, 0, 0, 0.55),
+    0 8px 14px rgba(0, 0, 0, 0.35);
+  perspective: 2000px;
+}
+
+.spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  aspect-ratio: 8 / 5;
+  /* bordas das folhas empilhadas */
+  box-shadow:
+    -3px 3px 0 -1px #ece2cc,
+    3px 3px 0 -1px #ece2cc,
+    -5px 6px 0 -2px #ddd0b2,
+    5px 6px 0 -2px #ddd0b2;
+}
+
+.book.single {
+  --book-w: min(100vw - 100px, (100dvh - 90px) * 0.8, 560px);
+}
+
+.book.single .spread {
+  grid-template-columns: 1fr;
+  aspect-ratio: 4 / 5;
+}
+
+.book.single .spine {
+  display: none;
+}
+
+.spine {
+  position: absolute;
+  top: 1.1%;
+  bottom: 1.1%;
+  left: 50%;
+  width: 5%;
+  translate: -50% 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(60, 40, 15, 0.22) 45%, rgba(60, 40, 15, 0.32) 50%, rgba(60, 40, 15, 0.22) 55%, transparent);
+  z-index: 3;
+}
+
+.page {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0 0.2 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(150, 115, 60, 0.18)),
+    var(--paper);
+}
+
+.page-left {
+  border-radius: 4px 0 0 4px;
+  box-shadow: inset -18px 0 24px -16px rgba(60, 40, 15, 0.35);
+}
+
+.page-right {
+  border-radius: 0 4px 4px 0;
+  box-shadow: inset 18px 0 24px -16px rgba(60, 40, 15, 0.35);
+}
+
+.book.single .page-left {
+  border-radius: 4px;
+  box-shadow: inset 14px 0 20px -16px rgba(60, 40, 15, 0.35);
+}
+
+.page > * {
+  position: absolute;
+  transform: rotate(var(--rot, 0deg));
+}
+
+.page-num {
+  left: auto !important;
+  top: auto !important;
+  bottom: 2.5%;
+  font-size: 3.6cqw;
+  color: var(--ink-soft);
+  opacity: 0.6;
+}
+
+.page-left .page-num {
+  left: 5% !important;
+}
+
+.page-right .page-num {
+  right: 5%;
+}
+
+.book.single .page-num {
+  left: auto !important;
+  right: 5%;
+}
+
+.spread.turn-next {
+  animation: turnNext 0.55s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.spread.turn-prev {
+  animation: turnPrev 0.55s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+@keyframes turnNext {
+  from { opacity: 0; transform: rotateY(-10deg) translateX(3%); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes turnPrev {
+  from { opacity: 0; transform: rotateY(10deg) translateX(-3%); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------------- Itens das páginas ---------------- */
+
+.handwriting {
+  margin: 0;
+  font-family: "Caveat", cursive;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+  text-wrap: pretty;
+  z-index: 2;
+}
+
+.handwriting.font-apple {
+  font-family: "Homemade Apple", cursive;
+  font-weight: 400;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.polaroid {
+  display: block;
+  padding: 5% 5% 0;
+  border: 0;
+  background: linear-gradient(170deg, #fffdf8, #f2eee4);
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.12),
+    0 6px 14px rgba(40, 25, 10, 0.28);
+  cursor: zoom-in;
+  z-index: 4;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.polaroid img,
+.polaroid .slot-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #ddd3bf;
+  filter: sepia(0.12) saturate(0.95) contrast(1.02);
+}
+
+.polaroid .caption {
+  display: block;
+  min-height: 1.2em;
+  padding: 0.35em 0 0.45em;
+  font-size: 5cqw;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  button.polaroid:hover {
+    transform: rotate(var(--rot)) translateY(-1.5%) scale(1.03);
+    box-shadow:
+      0 1px 1px rgba(0, 0, 0, 0.12),
+      0 14px 26px rgba(40, 25, 10, 0.35);
+    z-index: 6;
+  }
+}
+
+button.polaroid:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.polaroid.slot {
+  cursor: default;
+  background: rgba(255, 253, 248, 0.6);
+  border: 2px dashed rgba(107, 82, 64, 0.35);
+  box-shadow: none;
+}
+
+.polaroid .slot-img {
+  display: grid;
+  place-items: center;
+  background: rgba(221, 211, 191, 0.4);
+  font-size: 14cqw;
+  color: rgba(107, 82, 64, 0.4);
+}
+
+.tape {
+  position: absolute;
+  top: -4%;
+  left: 50%;
+  width: 42%;
+  height: 9%;
+  translate: -50% 0;
+  rotate: -4deg;
+  background: rgba(236, 224, 196, 0.72);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  -webkit-mask: linear-gradient(90deg, transparent 0 2%, #000 2% 98%, transparent 98%);
+  mask: linear-gradient(90deg, transparent 0 2%, #000 2% 98%, transparent 98%);
+}
+
+.flower {
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(1px 2px 1.5px rgba(40, 25, 10, 0.35)) saturate(0.88);
+}
+
+.flower svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lace {
+  --hole: 2.4cqw;
+  width: 104%;
+  height: 6.5cqw;
+  z-index: 3;
+  filter: drop-shadow(0 2px 2px rgba(60, 40, 15, 0.28));
+}
+
+.bow {
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(1px 3px 2px rgba(60, 40, 15, 0.35));
+}
+
+.bow svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.paper {
+  z-index: 1;
+  box-shadow: 0 3px 8px rgba(40, 25, 10, 0.22);
+}
+
+.paper-kraft {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.24 0 0 0 0 0.1 0 0 0 0.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E"),
+    #c8a676;
+  clip-path: polygon(0 2%, 8% 0, 22% 1.5%, 37% 0, 55% 1%, 70% 0, 86% 1.5%, 100% 0, 99% 20%, 100% 41%, 98.5% 63%, 100% 82%, 99% 100%, 80% 98.5%, 63% 100%, 45% 98%, 28% 100%, 12% 98.5%, 0 100%, 1.5% 76%, 0 52%, 1% 27%);
+}
+
+.paper-note {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 calc(5.6cqw - 1px), rgba(110, 140, 170, 0.28) calc(5.6cqw - 1px) 5.6cqw),
+    #fbf6e8;
+  background-position: 0 2.6cqw;
+}
+
+.paper-ticket {
+  display: grid;
+  place-items: center;
+  padding: 4%;
+  background: #e9d4a8;
+  border: 1px dashed rgba(110, 70, 30, 0.5);
+  outline: 0.8cqw solid #e9d4a8;
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent 2.2cqw, #000 2.3cqw) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 2.2cqw, #000 2.3cqw) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle at 0 50%, transparent 2.2cqw, #000 2.3cqw) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 2.2cqw, #000 2.3cqw) right / 51% 100% no-repeat;
+}
+
+.paper-ticket span {
+  white-space: pre-line;
+  text-align: center;
+  font-family: "Courier New", monospace;
+  font-weight: 700;
+  font-size: 2.8cqw;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  color: #6d3f1c;
+}
+
+/* ---------------- Navegação ---------------- */
+
+.nav-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(244, 236, 218, 0.92);
+  color: var(--ink);
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  line-height: 1;
+  padding-bottom: 4px;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .nav-btn:not(:disabled):hover {
+    transform: scale(1.08);
+  }
+}
+
+.page-counter {
+  margin: 4px 0 0;
+  font-size: 1.3rem;
+  color: rgba(250, 238, 215, 0.85);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 760px) {
+  .album-screen {
+    padding: 10px 6px;
+  }
+
+  .book-wrap {
+    gap: 6px;
+  }
+
+  .nav-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 1.6rem;
+  }
+
+  .book.single {
+    --book-w: min(100vw - 100px, (100dvh - 80px) * 0.8, 560px);
+  }
+}
+
+/* No celular em pé, setas embaixo para o livro ocupar a largura toda */
+@media (max-width: 520px) and (orientation: portrait) {
+  .book-wrap {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "book book"
+      "prev next";
+    justify-items: center;
+    row-gap: 14px;
+  }
+
+  .book {
+    grid-area: book;
+  }
+
+  .nav-btn.prev {
+    grid-area: prev;
+  }
+
+  .nav-btn.next {
+    grid-area: next;
+  }
+
+  .nav-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .book.single {
+    --book-w: min(100vw - 20px, (100dvh - 130px) * 0.8);
+  }
+}
+
+/* ---------------- Foto ampliada ---------------- */
+
+.lightbox {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  max-width: 94vw;
+  max-height: 94dvh;
+}
+
+.lightbox::backdrop {
+  background: rgba(25, 14, 6, 0.78);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.lightbox[open] {
+  animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.92) rotate(-2deg); }
+  to { opacity: 1; transform: none; }
+}
+
+.lb-polaroid {
+  margin: 0;
+  padding: 16px 16px 0;
+  background: linear-gradient(170deg, #fffdf8, #f2eee4);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  rotate: -1deg;
+}
+
+.lb-polaroid img {
+  display: block;
+  max-width: calc(94vw - 32px);
+  max-height: calc(94dvh - 100px);
+  width: auto;
+  height: auto;
+}
+
+.lb-polaroid figcaption {
+  padding: 10px 0 18px;
+  text-align: center;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lb-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, serif;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------------- Pétalas ---------------- */
+
+#petalsCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spread.turn-next,
+  .spread.turn-prev,
+  .lightbox[open],
+  .cover-hint {
+    animation: none;
+  }
+
+  .cover {
+    transition: none;
+  }
+}

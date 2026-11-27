@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nosso álbum</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>" />
+    <meta name="description" content="O nosso álbum de memórias." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Homemade+Apple&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- Enfeites sobre a mesa (só em telas grandes) -->
+    <div class="desk-decor" aria-hidden="true">
+      <span class="sew-button b1"></span>
+      <span class="sew-button b2"></span>
+      <span class="sew-button b3"></span>
+      <span class="sew-button b4"></span>
+      <span class="lace-roll"></span>
+      <span class="pen"></span>
+    </div>
+
+    <!-- Capa fechada -->
+    <main class="cover-screen" id="coverScreen">
+      <button class="cover" id="openBtn" aria-label="Abrir o álbum">
+        <span class="cover-lace" aria-hidden="true"></span>
+        <span class="cover-label">
+          <span class="cover-small">o nosso</span>
+          <span class="cover-title">Álbum</span>
+          <span class="cover-heart" aria-hidden="true">♡</span>
+        </span>
+        <span class="cover-hint">toque para abrir</span>
+      </button>
+    </main>
+
+    <!-- Livro aberto -->
+    <section class="album-screen hidden" id="albumScreen" aria-label="Álbum de fotos">
+      <div class="book-wrap">
+        <button class="nav-btn prev" id="prevBtn" aria-label="Página anterior">‹</button>
+        <div class="book" id="book">
+          <div class="spread" id="spread"></div>
+          <span class="spine" aria-hidden="true"></span>
+        </div>
+        <button class="nav-btn next" id="nextBtn" aria-label="Próxima página">›</button>
+      </div>
+      <p class="page-counter" id="pageCounter"></p>
+    </section>
+
+    <!-- Foto ampliada -->
+    <dialog class="lightbox" id="lightbox">
+      <button class="lb-close" id="lbClose" aria-label="Fechar">×</button>
+      <figure class="lb-polaroid">
+        <img id="lbImg" alt="" />
+        <figcaption id="lbCaption"></figcaption>
+      </figure>
+    </dialog>
+
+    <canvas id="petalsCanvas" aria-hidden="true"></canvas>
+
+    <script src="./album.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
