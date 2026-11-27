@@ -106,12 +106,12 @@ const ALBUM_PAGES = [
 
   // ---------- Página 5 (a carta do pedido) ----------
   [
-    { type: "text", text: "O pedido", x: 8, y: 5, w: 60, size: 8, font: "apple", rot: -2 },
+    { type: "text", text: "Amor da minha vida", x: 8, y: 5, w: 60, size: 8, font: "apple", rot: -2 },
     { type: "flower", kind: "rose", x: 74, y: 3, w: 16, rot: 10 },
     {
       type: "text",
       text:
-        "Desde o primeiro momento que começamos a conversar, me senti extremamente cativado por você, não somente pela sua beleza exuberante, mas por cada mínimo detalhe que notei em você. Sou incrivelmente apaixonado por todas as suas versões, amo minha pequena lua e principalmente a minha eve, todas as suas versões me encantam e me fazem te amar cada vez mais.",
+        "Agradeço a Deus todos os dias por ter colocado você no meu caminho, prometo sempre cuidar de você, prteger, amar e acalentar. Estaremos juntos nos bons e maus momentos, na alegria e na tristeza, na saúde e na doença. Quero ser seu porto seguro, seu melhor amigo, seu amor eterno.",
       x: 8, y: 19, w: 84, size: 4.2,
     },
     { type: "lace", y: 62 },
